@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizify Premium Payment</title>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+
+            background:
+                radial-gradient(circle at top left,
+                    #3b82f6 0%,
+                    #2563eb 30%,
+                    #1e293b 100%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow:
+                0 25px 50px rgba(0, 0, 0, 0.15),
+                0 10px 20px rgba(0, 0, 0, 0.08);
+
+            animation: fadeIn 0.6s ease;
+        }
+
+        .logo {
+            width: 75px;
+            height: 75px;
+            border-radius: 20px;
+            margin: 0 auto 20px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: linear-gradient(135deg,
+                    #3b82f6,
+                    #2563eb);
+
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        h2 {
+            text-align: center;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            outline: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 4px rgba(37,
+                    99,
+                    235,
+                    0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: linear-gradient(135deg,
+                    #3b82f6,
+                    #2563eb);
+
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 12px 25px rgba(37,
+                    99,
+                    235,
+                    0.30);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .secure-badge {
+            text-align: center;
+            margin-top: 16px;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .success {
+            display: block !important;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            display: block !important;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .loading {
+            display: block !important;
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255, 255, 255, .3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 480px) {
+            .container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">
+            ₹
+        </div>
+
+        <h2>Quizify Premium</h2>
+
+        <p class="subtitle">
+            Secure payment powered by Razorpay
+        </p>
+
+        <div class="input-group">
+            <label for="amount">
+                Amount (₹)
+            </label>
+
+            <input id="amount" type="number" placeholder="Enter amount">
+        </div>
+
+        <button id="payBtn" onclick="payNow()">
+            Pay Securely
+        </button>
+
+        <div class="secure-badge">
+            🔒 100% Secure Checkout
+        </div>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        const resultBox =
+            document.getElementById("result");
+
+        const payButton =
+            document.getElementById("payBtn");
+
+        function showLoading(message) {
+
+            resultBox.className = "loading";
+            resultBox.innerHTML = message;
+        }
+
+        function showSuccess(message) {
+
+            resultBox.className = "success";
+            resultBox.innerHTML = message;
+        }
+
+        function showError(message) {
+
+            resultBox.className = "error";
+            resultBox.innerHTML = message;
+        }
+
+        async function payNow() {
+
+            try {
+
+                const amount =
+                    document.getElementById("amount")
+                        .value;
+
+                if (!amount || amount <= 0) {
+
+                    alert(
+                        "Please enter a valid amount"
+                    );
+                    return;
+                }
+
+                payButton.disabled = true;
+
+                payButton.innerHTML =
+                    '<span class="spinner"></span>Processing...';
+
+                showLoading(
+                    "Creating secure payment session..."
+                );
+
+                /*
+                 * STEP 1
+                 * CREATE ORDER
+                 */
+
+                const orderResponse =
+                    await fetch(
+                        "https://razorpay-payment-gateway-microservice.onrender.com/payments/create-order",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+
+                                amount:
+                                    Number(amount) * 100,
+
+                                appName:
+                                    "Quizify",
+
+                                currency:
+                                    "INR",
+
+                                purpose:
+                                    "go-premium"
+                            })
+                        }
+                    );
+
+                if (!orderResponse.ok) {
+
+                    throw new Error(
+                        "Failed to create order"
+                    );
+                }
+
+                const orderData =
+                    await orderResponse.json();
+
+                /*
+                 * STEP 2
+                 * OPEN CHECKOUT
+                 */
+
+                const options = {
+
+                    key:
+                        orderData.key,
+
+                    amount:
+                        orderData.amount,
+
+                    currency:
+                        orderData.currency,
+
+                    order_id:
+                        orderData.order_id,
+
+                    name:
+                        "Quizify",
+
+                    description:
+                        "Premium Subscription",
+
+                    image:
+                        "https://cdn-icons-png.flaticon.com/512/5968/5968267.png",
+
+                    handler:
+                        async function (response) {
+
+                            showLoading(
+                                "Verifying payment..."
+                            );
+
+                            await verifyPayment(
+                                response
+                            );
+                        },
+
+                    prefill: {
+
+                        name:
+                            "Kishan",
+
+                        email:
+                            "kishan@gmail.com"
+                    },
+
+                    theme: {
+                        color: "#2563eb"
+                    }
+                };
+
+                const rzp =
+                    new Razorpay(options);
+
+                rzp.on(
+                    "payment.failed",
+                    function (response) {
+
+                        console.error(
+                            response
+                        );
+
+                        showError(
+                            "❌ Payment Failed"
+                        );
+
+                        resetButton();
+                    }
+                );
+
+                rzp.open();
+
+                resetButton();
+
+            }
+            catch (error) {
+
+                console.error(error);
+
+                showError(
+                    "❌ " + error.message
+                );
+
+                resetButton();
+            }
+        }
+
+        /*
+         * STEP 3
+         * VERIFY PAYMENT
+         */
+
+        async function verifyPayment(
+            paymentResponse
+        ) {
+
+            try {
+
+                const verifyResponse =
+                    await fetch(
+                        "https://razorpay-payment-gateway-microservice.onrender.com/payments/verify",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+
+                                razorpay_payment_id:
+                                    paymentResponse
+                                        .razorpay_payment_id,
+
+                                razorpay_order_id:
+                                    paymentResponse
+                                        .razorpay_order_id,
+
+                                razorpay_signature:
+                                    paymentResponse
+                                        .razorpay_signature
+                            })
+                        }
+                    );
+
+                const result =
+                    await verifyResponse.json();
+
+                // Result
+                // console.log(result);
+
+                if (verifyResponse.ok) {
+
+                    showSuccess(
+                        "✅ Payment Verified Successfully"
+                    );
+
+                } else {
+
+                    showError(
+                        "⚠️ Verification Failed"
+                    );
+                }
+
+            }
+            catch (error) {
+
+                console.error(error);
+
+                showError(
+                    "⚠️ Verification Error"
+                );
+            }
+            finally {
+
+                resetButton();
+            }
+        }
+
+        function resetButton() {
+
+            payButton.disabled = false;
+
+            payButton.innerHTML =
+                "Pay Securely";
+        }
+
+    </script>
+
+</body>
