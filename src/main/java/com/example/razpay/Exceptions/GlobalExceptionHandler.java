@@ -41,12 +41,18 @@ public class GlobalExceptionHandler {
         }
 
         @ExceptionHandler(RazorpayException.class)
-        public ResponseEntity<String> handleRazorpay(
+        public ResponseEntity<ErrorResponse> handleRazorpay(
                         RazorpayException ex) {
+
+                ErrorResponse response = new ErrorResponse(
+                                502,
+                                "RAZORPAY_ERROR",
+                                ex.getMessage(),
+                                System.currentTimeMillis());
 
                 return ResponseEntity
                                 .status(HttpStatus.BAD_GATEWAY)
-                                .body(ex.getMessage());
+                                .body(response);
         }
 
         @ExceptionHandler(IllegalArgumentException.class)

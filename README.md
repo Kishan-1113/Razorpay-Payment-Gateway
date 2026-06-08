@@ -2,6 +2,22 @@
 
 A Spring Boot application implementing a Razorpay payment gateway integration for a sample frontend experience.
 
+## Architecture Overview
+
+```mermaid
+flowchart LR
+    Customer[Customer] -->|STEP 1: Customer proceeds to pay| Server[Server]
+    Server -->|STEP 2: Fires orders API| Razorpay[Razorpay]
+    Razorpay -->|STEP 3: Order ID returned| Server
+    Server -->|STEP 4: Order ID passed to checkout| Client[Client-side Checkout]
+    Client -->|STEP 5: Checkout form submitted along with order ID| Razorpay
+    Razorpay -->|STEP 6: razorpay_payment_id, razorpay_order_id, razorpay_signature returned| Client
+    Client -->|Signature verification request| Server
+    Server -->|Verification result| Payment[Payment is captured]
+```
+
+This diagram shows how the system creates an order, forwards it to Razorpay, receives payment details back from checkout, and then verifies the payment on the backend.
+
 ## Overview
 
 This project is a Java Spring Boot backend with a static frontend page for processing Razorpay payments. It creates orders, verifies payment signatures, and stores transactions in a PostgreSQL database.

@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quizify Premium Payment</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
     <style>
@@ -13,7 +16,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: "Inter", "Segoe UI", sans-serif;
+            font-family: "Outfit", "Segoe UI", sans-serif;
         }
 
         body {
@@ -22,170 +25,249 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
+            background: radial-gradient(circle at 10% 20%, rgba(15, 23, 42, 1) 0%, rgba(30, 41, 59, 1) 45%, rgba(17, 24, 39, 1) 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
 
-            background:
-                radial-gradient(circle at top left,
-                    #3b82f6 0%,
-                    #2563eb 30%,
-                    #1e293b 100%);
+        /* Ambient glow background effects */
+        body::before, body::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.25) 0%, rgba(37, 99, 235, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+        body::before {
+            top: 10%;
+            left: 10%;
+        }
+        body::after {
+            bottom: 10%;
+            right: 10%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, rgba(99, 102, 241, 0) 70%);
         }
 
         .container {
             width: 100%;
             max-width: 420px;
-            background: rgba(255, 255, 255, 0.97);
-            backdrop-filter: blur(20px);
-            border-radius: 24px;
-            padding: 35px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 40px 35px;
             box-shadow:
-                0 25px 50px rgba(0, 0, 0, 0.15),
-                0 10px 20px rgba(0, 0, 0, 0.08);
-
-            animation: fadeIn 0.6s ease;
+                0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(37, 99, 235, 0.15);
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            z-index: 1;
+            position: relative;
         }
 
         .logo {
-            width: 75px;
-            height: 75px;
-            border-radius: 20px;
-            margin: 0 auto 20px;
-
+            width: 80px;
+            height: 80px;
+            border-radius: 22px;
+            margin: 0 auto 24px;
             display: flex;
             justify-content: center;
             align-items: center;
-
-            background: linear-gradient(135deg,
-                    #3b82f6,
-                    #2563eb);
-
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
             color: white;
-            font-size: 30px;
-            font-weight: bold;
+            font-size: 36px;
+            font-weight: 700;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .container:hover .logo {
+            transform: scale(1.05) rotate(5deg);
         }
 
         h2 {
             text-align: center;
-            color: #111827;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: -0.5px;
             margin-bottom: 8px;
         }
 
         .subtitle {
             text-align: center;
-            color: #6b7280;
-            margin-bottom: 25px;
+            color: #94a3b8;
+            margin-bottom: 30px;
             font-size: 14px;
+            font-weight: 400;
         }
 
         .input-group {
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         label {
             display: block;
-            margin-bottom: 8px;
-            color: #374151;
-            font-weight: 600;
+            margin-bottom: 10px;
+            color: #cbd5e1;
+            font-weight: 500;
             font-size: 14px;
+            letter-spacing: 0.2px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 18px;
+            color: #94a3b8;
+            font-size: 18px;
+            font-weight: 600;
+            pointer-events: none;
+            transition: color 0.3s ease;
         }
 
         input {
             width: 100%;
-            padding: 14px 16px;
-            border-radius: 12px;
-            border: 2px solid #e5e7eb;
+            padding: 15px 18px 15px 40px;
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1.5px solid rgba(255, 255, 255, 0.08);
             outline: none;
-            font-size: 16px;
+            font-size: 18px;
+            color: #ffffff;
+            font-weight: 500;
             transition: all 0.3s ease;
         }
 
-        input:focus {
-            border-color: #2563eb;
+        input::placeholder {
+            color: #475569;
+        }
 
-            box-shadow:
-                0 0 0 4px rgba(37,
-                    99,
-                    235,
-                    0.12);
+        input:focus {
+            border-color: #3b82f6;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+        }
+
+        input:focus + .input-prefix {
+            color: #3b82f6;
+        }
+
+        /* Remove spin buttons */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
         }
 
         button {
             width: 100%;
-            padding: 15px;
-
+            padding: 16px;
             border: none;
-            border-radius: 12px;
-
-            background: linear-gradient(135deg,
-                    #3b82f6,
-                    #2563eb);
-
+            border-radius: 14px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
             color: white;
             font-size: 16px;
             font-weight: 600;
-
             cursor: pointer;
-
-            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
         }
 
-        button:hover {
+        button:hover:not(:disabled) {
             transform: translateY(-2px);
-
-            box-shadow:
-                0 12px 25px rgba(37,
-                    99,
-                    235,
-                    0.30);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.45);
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
         }
 
-        button:active {
-            transform: scale(0.98);
+        button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #334155;
+            color: #64748b;
+            cursor: not-allowed;
+            box-shadow: none;
         }
 
         .secure-badge {
             text-align: center;
-            margin-top: 16px;
-            color: #6b7280;
+            margin-top: 20px;
+            color: #64748b;
             font-size: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
         }
 
         #result {
-            margin-top: 20px;
-            padding: 14px;
-            border-radius: 12px;
-            text-align: center;
-            font-weight: 600;
+            margin-top: 24px;
+            padding: 15px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.5;
+            font-weight: 500;
             display: none;
+            animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            text-align: left;
+            border: 1px solid transparent;
         }
 
         .success {
             display: block !important;
-            background: #dcfce7;
-            color: #166534;
+            background: rgba(22, 101, 52, 0.15);
+            color: #4ade80;
+            border-color: rgba(74, 222, 128, 0.2);
         }
 
         .error {
             display: block !important;
-            background: #fee2e2;
-            color: #991b1b;
+            background: rgba(153, 27, 27, 0.15);
+            color: #fca5a5;
+            border-color: rgba(252, 165, 165, 0.2);
+        }
+
+        .info {
+            display: block !important;
+            background: rgba(217, 119, 6, 0.15);
+            color: #fcd34d;
+            border-color: rgba(252, 211, 77, 0.2);
         }
 
         .loading {
             display: block !important;
-            background: #dbeafe;
-            color: #1e40af;
+            background: rgba(30, 64, 175, 0.15);
+            color: #93c5fd;
+            border-color: rgba(147, 197, 253, 0.2);
         }
 
         .spinner {
-            width: 18px;
-            height: 18px;
-            border: 3px solid rgba(255, 255, 255, .3);
-            border-top: 3px solid white;
+            width: 20px;
+            height: 20px;
+            border: 2.5px solid rgba(255, 255, 255, .15);
+            border-top: 2.5px solid white;
             border-radius: 50%;
-            animation: spin 1s linear infinite;
+            animation: spin 0.8s linear infinite;
             display: inline-block;
-            vertical-align: middle;
-            margin-right: 8px;
         }
 
         @keyframes spin {
@@ -197,9 +279,19 @@
         @keyframes fadeIn {
             from {
                 opacity: 0;
-                transform: translateY(20px);
+                transform: translateY(30px);
             }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -208,7 +300,7 @@
 
         @media(max-width: 480px) {
             .container {
-                padding: 25px;
+                padding: 30px 20px;
             }
         }
     </style>
@@ -232,8 +324,10 @@
             <label for="amount">
                 Amount (₹)
             </label>
-
-            <input id="amount" type="number" placeholder="Enter amount">
+            <div class="input-wrapper">
+                <span class="input-prefix">₹</span>
+                <input id="amount" type="number" placeholder="Enter amount" min="1" step="any">
+            </div>
         </div>
 
         <button id="payBtn" onclick="payNow()">
@@ -241,7 +335,7 @@
         </button>
 
         <div class="secure-badge">
-            🔒 100% Secure Checkout
+            <span>🔒</span> 100% Secure Checkout
         </div>
 
         <div id="result"></div>
@@ -249,270 +343,198 @@
     </div>
 
     <script>
-
-        const resultBox =
-            document.getElementById("result");
-
-        const payButton =
-            document.getElementById("payBtn");
+        const resultBox = document.getElementById("result");
+        const payButton = document.getElementById("payBtn");
 
         function showLoading(message) {
-
             resultBox.className = "loading";
-            resultBox.innerHTML = message;
+            resultBox.innerHTML = `<div style="display: flex; align-items: center; gap: 10px;">
+                <span class="spinner"></span>
+                <span>${message}</span>
+            </div>`;
         }
 
         function showSuccess(message) {
-
             resultBox.className = "success";
-            resultBox.innerHTML = message;
+            resultBox.innerHTML = `<div><strong>Success!</strong> ${message}</div>`;
         }
 
         function showError(message) {
-
             resultBox.className = "error";
-            resultBox.innerHTML = message;
+            resultBox.innerHTML = `<div><strong>Error:</strong> ${message}</div>`;
+        }
+
+        function showInfo(message) {
+            resultBox.className = "info";
+            resultBox.innerHTML = `<div><strong>Notice:</strong> ${message}</div>`;
+        }
+
+        // Helper to dynamically resolve base URL to avoid local / prod mismatches
+        function getApiUrl(path) {
+            // If running on local server port 8080 (same origin as server)
+            if (window.location.port === "8080" || window.location.pathname.includes("/static/")) {
+                return path;
+            }
+            // If running on local development but served from other tools like Live Server (port 5500)
+            if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+                return `http://localhost:8080${path}`;
+            }
+            // Production deployment URL fallback
+            return `https://razorpay-payment-gateway-ddvz.onrender.com${path}`;
         }
 
         async function payNow() {
-
             try {
+                const amountInput = document.getElementById("amount").value;
+                const amount = parseFloat(amountInput);
 
-                const amount =
-                    document.getElementById("amount")
-                        .value;
-
-                if (!amount || amount <= 0) {
-
-                    alert(
-                        "Please enter a valid amount"
-                    );
+                if (isNaN(amount) || amount <= 0) {
+                    showError("Please enter a valid positive amount.");
+                    return;
+                }
+                
+                if (amount < 1) {
+                    showError("The minimum payment amount is ₹1.00.");
                     return;
                 }
 
+                // Prevent double submissions
                 payButton.disabled = true;
-
-                payButton.innerHTML =
-                    '<span class="spinner"></span>Processing...';
-
-                showLoading(
-                    "Creating secure payment session..."
-                );
+                payButton.innerHTML = '<span class="spinner"></span>Processing...';
+                showLoading("Creating secure payment session...");
 
                 /*
-                 * STEP 1
-                 * CREATE ORDER
+                 * STEP 1: CREATE ORDER
                  */
-
-                const orderResponse =
-                    await fetch(
-                        "https://razorpay-payment-gateway-ddvz.onrender.com/payments/create-order",
-                        {
-                            method: "POST",
-
-                            headers: {
-                                "Content-Type":
-                                    "application/json"
-                            },
-
-                            body: JSON.stringify({
-
-                                amount:
-                                    Number(amount) * 100,
-
-                                appName:
-                                    "Quizify",
-
-                                currency:
-                                    "INR",
-
-                                purpose:
-                                    "go-premium"
-                            })
-                        }
-                    );
+                const orderResponse = await fetch(getApiUrl("/payments/create-order"), {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        amount: Math.round(amount * 100), // convert to paise safely
+                        appName: "Quizify",
+                        currency: "INR",
+                        purpose: "go-premium"
+                    })
+                });
 
                 if (!orderResponse.ok) {
-
-                    throw new Error(
-                        "Failed to create order"
-                    );
+                    let errorMessage = "Failed to create order. Please try again.";
+                    try {
+                        const errData = await orderResponse.json();
+                        if (errData && errData.message) {
+                            errorMessage = errData.message;
+                        }
+                    } catch (e) {
+                        try {
+                            const rawText = await orderResponse.text();
+                            if (rawText) errorMessage = rawText;
+                        } catch (textErr) {}
+                    }
+                    throw new Error(errorMessage);
                 }
 
-                const orderData =
-                    await orderResponse.json();
+                const orderData = await orderResponse.json();
 
                 /*
-                 * STEP 2
-                 * OPEN CHECKOUT
+                 * STEP 2: OPEN CHECKOUT OPTIONS
                  */
-
                 const options = {
-
-                    key:
-                        orderData.key,
-
-                    amount:
-                        orderData.amount,
-
-                    currency:
-                        orderData.currency,
-
-                    order_id:
-                        orderData.order_id,
-
-                    name:
-                        "Quizify",
-
-                    description:
-                        "Premium Subscription",
-
-                    image:
-                        "https://cdn-icons-png.flaticon.com/512/5968/5968267.png",
-
-                    handler:
-                        async function (response) {
-
-                            showLoading(
-                                "Verifying payment..."
-                            );
-
-                            await verifyPayment(
-                                response
-                            );
-                        },
-
-                    prefill: {
-
-                        name:
-                            "Kishan",
-
-                        email:
-                            "kishan@gmail.com"
+                    key: orderData.key,
+                    amount: orderData.amount,
+                    currency: orderData.currency,
+                    order_id: orderData.order_id,
+                    name: "Quizify",
+                    description: "Premium Subscription",
+                    image: "https://cdn-icons-png.flaticon.com/512/5968/5968267.png",
+                    handler: async function (response) {
+                        // Maintain loading/disabled state during verification
+                        payButton.disabled = true;
+                        payButton.innerHTML = '<span class="spinner"></span>Verifying...';
+                        showLoading("Verifying transaction...");
+                        await verifyPayment(response);
                     },
-
+                    prefill: {
+                        name: "Kishan",
+                        email: "kishan@gmail.com"
+                    },
                     theme: {
                         color: "#2563eb"
+                    },
+                    modal: {
+                        ondismiss: function () {
+                            console.log("Checkout closed by user.");
+                            showInfo("Payment checkout cancelled by user.");
+                            resetButton();
+                        }
                     }
                 };
 
-                const rzp =
-                    new Razorpay(options);
+                const rzp = new Razorpay(options);
 
-                rzp.on(
-                    "payment.failed",
-                    function (response) {
-
-                        console.error(
-                            response
-                        );
-
-                        showError(
-                            "❌ Payment Failed"
-                        );
-
-                        resetButton();
-                    }
-                );
+                rzp.on("payment.failed", function (response) {
+                    console.error("Payment failure callback details:", response);
+                    const errorDesc = response.error ? response.error.description : "Payment failed.";
+                    showError("Payment Failed: " + errorDesc);
+                    resetButton();
+                });
 
                 rzp.open();
+                
+                // Keep button in "Checkout Active" mode to inform the user
+                payButton.innerHTML = "Checkout in progress...";
+                payButton.disabled = true;
 
-                resetButton();
-
-            }
-            catch (error) {
-
-                console.error(error);
-
-                showError(
-                    "❌ " + error.message
-                );
-
+            } catch (error) {
+                console.error("Checkout startup error:", error);
+                showError(error.message || "An unexpected error occurred.");
                 resetButton();
             }
         }
 
         /*
-         * STEP 3
-         * VERIFY PAYMENT
+         * STEP 3: VERIFY PAYMENT
          */
-
-        async function verifyPayment(
-            paymentResponse
-        ) {
-
+        async function verifyPayment(paymentResponse) {
             try {
-
-                const verifyResponse =
-                    await fetch(
-                        "https://razorpay-payment-gateway-ddvz.onrender.com/payments/verify",
-                        {
-                            method: "POST",
-
-                            headers: {
-                                "Content-Type":
-                                    "application/json"
-                            },
-
-                            body: JSON.stringify({
-
-                                razorpay_payment_id:
-                                    paymentResponse
-                                        .razorpay_payment_id,
-
-                                razorpay_order_id:
-                                    paymentResponse
-                                        .razorpay_order_id,
-
-                                razorpay_signature:
-                                    paymentResponse
-                                        .razorpay_signature
-                            })
-                        }
-                    );
-
-                const result =
-                    await verifyResponse.json();
-
-                // Result
-                // console.log(result);
+                const verifyResponse = await fetch(getApiUrl("/payments/verify"), {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                        razorpay_order_id: paymentResponse.razorpay_order_id,
+                        razorpay_signature: paymentResponse.razorpay_signature
+                    })
+                });
 
                 if (verifyResponse.ok) {
-
-                    showSuccess(
-                        "✅ Payment Verified Successfully"
-                    );
-
+                    showSuccess("Payment Verified Successfully! Welcome to Quizify Premium.");
                 } else {
-
-                    showError(
-                        "⚠️ Verification Failed"
-                    );
+                    let verifyError = "Payment verification failed.";
+                    try {
+                        const errData = await verifyResponse.json();
+                        if (errData && errData.message) {
+                            verifyError = errData.message;
+                        }
+                    } catch (e) {}
+                    showError(verifyError);
                 }
-
-            }
-            catch (error) {
-
-                console.error(error);
-
-                showError(
-                    "⚠️ Verification Error"
-                );
-            }
-            finally {
-
+            } catch (error) {
+                console.error("Verification connection error:", error);
+                showError("Connection lost. Please contact support if your account was charged.");
+            } finally {
                 resetButton();
             }
         }
 
         function resetButton() {
-
             payButton.disabled = false;
-
-            payButton.innerHTML =
-                "Pay Securely";
+            payButton.innerHTML = "Pay Securely";
         }
-
     </script>
-
 </body>
+
+</html>

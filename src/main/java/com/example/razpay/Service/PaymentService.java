@@ -32,18 +32,33 @@ public class PaymentService {
 
     public Order createOrder(PaymentModel entity) throws RazorpayException {
 
+        if (entity.getAppName() == null || entity.getAppName().trim().isEmpty()) {
+            entity.setAppName("Quizify");
+        }
+
+        if (entity.getPurpose() == null || entity.getPurpose().trim().isEmpty()) {
+            entity.setPurpose("Premium Subscription");
+        }
+
+        String currency = entity.getCurrency() != null && !entity.getCurrency().trim().isEmpty()
+                ? entity.getCurrency()
+                : "INR";
+        entity.setCurrency(currency);
+
+        String receipt = entity.getReceipt() != null && !entity.getReceipt().trim().isEmpty()
+                ? entity.getReceipt()
+                : "txn_" + System.currentTimeMillis();
+        entity.setReceipt(receipt);
+
         JSONObject options = new JSONObject();
         options.put("amount", entity.getAmount());
-        options.put("currency", entity.getCurrency() != null ? entity.getCurrency() : "INR");
-        options.put("receipt", entity.getReceipt() != null ? entity.getReceipt() : "txn_" + System.currentTimeMillis());
+        options.put("currency", currency);
+        options.put("receipt", receipt);
 
         Order order = rClient.orders.create(options);
 
-        entity.setAppName(entity.getAppName());
         entity.setStatus("Pending");
         entity.setPaymentId(null);
-        entity.setReceipt(options.getString("receipt"));
-
         entity.setOrderId(order.get("id"));
 
         paymentRepo.save(entity);
