@@ -31,7 +31,8 @@
         }
 
         /* Ambient glow background effects */
-        body::before, body::after {
+        body::before,
+        body::after {
             content: "";
             position: absolute;
             width: 300px;
@@ -41,10 +42,12 @@
             z-index: 0;
             pointer-events: none;
         }
+
         body::before {
             top: 10%;
             left: 10%;
         }
+
         body::after {
             bottom: 10%;
             right: 10%;
@@ -157,7 +160,7 @@
             box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
         }
 
-        input:focus + .input-prefix {
+        input:focus+.input-prefix {
             color: #3b82f6;
         }
 
@@ -167,6 +170,7 @@
             -webkit-appearance: none;
             margin: 0;
         }
+
         input[type=number] {
             -moz-appearance: textfield;
         }
@@ -206,6 +210,28 @@
             color: #64748b;
             cursor: not-allowed;
             box-shadow: none;
+        }
+
+        .top-right-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 2;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .top-right-button:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
         }
 
         .secure-badge {
@@ -281,6 +307,7 @@
                 opacity: 0;
                 transform: translateY(30px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -292,6 +319,7 @@
                 opacity: 0;
                 transform: translateY(-10px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -302,11 +330,22 @@
             .container {
                 padding: 30px 20px;
             }
+
+            .top-right-button {
+                top: 16px;
+                right: 16px;
+                font-size: 13px;
+                padding: 9px 14px;
+            }
         }
     </style>
 </head>
 
 <body>
+
+    <a class="top-right-button" href="https://razorpay.me/@kishanbhadra" target="_blank" rel="noopener noreferrer">
+        Make Actual Payment
+    </a>
 
     <div class="container">
 
@@ -331,7 +370,7 @@
         </div>
 
         <button id="payBtn" onclick="payNow()">
-            Pay Securely
+            Try Kishan's Gateway
         </button>
 
         <div class="secure-badge">
@@ -392,7 +431,7 @@
                     showError("Please enter a valid positive amount.");
                     return;
                 }
-                
+
                 if (amount < 1) {
                     showError("The minimum payment amount is ₹1.00.");
                     return;
@@ -430,7 +469,7 @@
                         try {
                             const rawText = await orderResponse.text();
                             if (rawText) errorMessage = rawText;
-                        } catch (textErr) {}
+                        } catch (textErr) { }
                     }
                     throw new Error(errorMessage);
                 }
@@ -481,7 +520,7 @@
                 });
 
                 rzp.open();
-                
+
                 // Keep button in "Checkout Active" mode to inform the user
                 payButton.innerHTML = "Checkout in progress...";
                 payButton.disabled = true;
@@ -519,7 +558,7 @@
                         if (errData && errData.message) {
                             verifyError = errData.message;
                         }
-                    } catch (e) {}
+                    } catch (e) { }
                     showError(verifyError);
                 }
             } catch (error) {
