@@ -1,9 +1,10 @@
 package com.example.razpay.Service;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
 import org.json.JSONObject;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -18,11 +19,14 @@ import com.razorpay.Utils;
 @Service
 public class PaymentService {
 
-    @Autowired
     private RazorpayClient rClient;
 
-    @Autowired
     private PaymentRepo paymentRepo;
+
+    PaymentService(RazorpayClient rClient, PaymentRepo pRepo) {
+        this.rClient = rClient;
+        this.paymentRepo = pRepo;
+    }
 
     @Value("${razorpay.api.key}")
     private String apiKey;
@@ -32,8 +36,8 @@ public class PaymentService {
 
     public Order createOrder(PaymentModel entity) throws RazorpayException {
 
-        if (entity.getAppName() == null || entity.getAppName().trim().isEmpty()) {
-            entity.setAppName("Quizify");
+        if (entity.getSource() == null || entity.getSource().trim().isEmpty()) {
+            entity.setSource("Quizify");
         }
 
         if (entity.getPurpose() == null || entity.getPurpose().trim().isEmpty()) {
@@ -57,9 +61,16 @@ public class PaymentService {
 
         Order order = rClient.orders.create(options);
 
+        // Date time processings
+        LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        String formattedDateTime = now.format(formatter);
+
         entity.setStatus("Pending");
         entity.setPaymentId(null);
         entity.setOrderId(order.get("id"));
+
+        entity.setDate_Time(formattedDateTime);
 
         paymentRepo.save(entity);
 

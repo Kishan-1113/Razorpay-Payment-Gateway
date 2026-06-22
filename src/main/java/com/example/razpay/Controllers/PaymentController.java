@@ -10,7 +10,6 @@ import com.razorpay.RazorpayException;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,8 +20,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/payments")
 public class PaymentController {
 
-    @Autowired
-    private PaymentService pService;
+    private final PaymentService pService;
+
+    PaymentController(PaymentService pService) {
+        this.pService = pService;
+    }
 
     @Value("${razorpay.api.key}")
     private String apiKey;
@@ -39,7 +41,7 @@ public class PaymentController {
         response.put("order_id", order.get("id"));
         response.put("amount", order.get("amount"));
         response.put("currency", order.get("currency"));
-        response.put("key", apiKey);
+        // response.put("key", apiKey);
 
         return ResponseEntity.ok(response);
 

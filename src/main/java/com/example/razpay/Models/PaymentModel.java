@@ -23,7 +23,7 @@ public class PaymentModel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
-    private String appName;
+    private String source;
 
     @Column(nullable = false)
     private int amount;
@@ -40,5 +40,7 @@ public class PaymentModel {
 
     private String receipt;
     private String status; // Initially payment pending
+
+    private String date_Time;
 
 }

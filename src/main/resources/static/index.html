@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quizify Premium Payment</title>
+    <title>My Payment Gateway</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -358,6 +358,7 @@
                 transform: scale(1);
                 opacity: 1;
             }
+
             100% {
                 transform: scale(1.2);
                 opacity: 0;
@@ -610,7 +611,9 @@
         }
 
         @media(max-width: 480px) {
-            .container, .success-page {
+
+            .container,
+            .success-page {
                 padding: 24px 20px;
                 border-radius: 20px;
             }
@@ -630,7 +633,8 @@
                 margin-bottom: 16px;
             }
 
-            .receipt-label, .receipt-value {
+            .receipt-label,
+            .receipt-value {
                 font-size: 12px;
             }
 
@@ -687,7 +691,7 @@
         </div>
         <div class="success-amount" id="successAmount">₹1</div>
         <div class="success-text">Paid to KISHAN BHADRA</div>
-        
+
         <div class="receipt-card">
             <div class="receipt-row">
                 <span class="receipt-label">Merchant</span>
@@ -718,43 +722,52 @@
 
         <div class="razorpay-footer">
             <div class="razorpay-logo" style="display: flex; justify-content: center; align-items: center; gap: 8px;">
-                <svg width="20" height="20" fill="#3b82f6" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg width="20" height="20" fill="#3b82f6" role="img" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
                     <title>Razorpay</title>
-                    <path d="M22.436 0l-11.91 7.773-1.174 4.276 6.625-4.297L11.65 24h4.391l6.395-24zM14.26 10.098L3.389 17.166 1.564 24h9.008l3.688-13.902Z"/>
+                    <path
+                        d="M22.436 0l-11.91 7.773-1.174 4.276 6.625-4.297L11.65 24h4.391l6.395-24zM14.26 10.098L3.389 17.166 1.564 24h9.008l3.688-13.902Z" />
                 </svg>
                 <span class="razorpay-logo-text">Razorpay</span>
             </div>
             <div class="razorpay-text">
                 Want to accept online payments for your business?<br />
-                Visit <a href="https://razorpay.com" target="_blank" class="razorpay-link">razorpay.com</a> to get started!
+                Visit <a href="https://razorpay.com" target="_blank" class="razorpay-link">razorpay.com</a> to get
+                started!
             </div>
             <div class="payment-methods">
                 <div class="payment-method-icon" title="UPI">
                     <svg viewBox="0 0 64 16" width="50" height="12" xmlns="http://www.w3.org/2000/svg">
-                        <text x="0" y="13" font-family="'Outfit', sans-serif" font-weight="900" font-style="italic" font-size="12" fill="#ffffff">BHIM <tspan fill="#4ade80">UPI</tspan></text>
+                        <text x="0" y="13" font-family="'Outfit', sans-serif" font-weight="900" font-style="italic"
+                            font-size="12" fill="#ffffff">BHIM <tspan fill="#4ade80">UPI</tspan></text>
                     </svg>
                 </div>
                 <div class="payment-method-icon" title="VISA">
                     <svg viewBox="0 0 48 15" width="36" height="11" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M18.23 14.15h2.83l1.76-10.87h-2.83l-1.76 10.87zm9.64-10.87c-2.07 0-3.6 1.09-3.6 2.68 0 2.25 3.1 2.37 3.1 3.58 0 .47-.46.88-1.44.88-1.32 0-2.3-.61-2.3-.61l-.48 2.29s.99.46 2.58.46c2.2 0 3.73-1.09 3.73-2.78 0-2.35-3.1-2.48-3.1-3.56 0-.37.36-.77 1.18-.77 1.02 0 1.8.41 1.8.41l.49-2.29s-.88-.29-1.96-.29zm10.74 3.77L40 3.28h-2.19c-.68 0-1.19.39-1.42 1.03l-4.04 9.84h2.98l.59-1.65h3.65l.34 1.65h2.64l-2.28-7.1h-.03zm-3.32 3.28l1.18-3.26.68 3.26h-1.86zM8.34 3.28l-2.77 7.58-.3-.15c-1.61-1.07-3.15-2-3.15-2L.52 3.28H0l3.07 10.87h3l4.63-10.87H8.34z" fill="#ffffff"/>
+                        <path
+                            d="M18.23 14.15h2.83l1.76-10.87h-2.83l-1.76 10.87zm9.64-10.87c-2.07 0-3.6 1.09-3.6 2.68 0 2.25 3.1 2.37 3.1 3.58 0 .47-.46.88-1.44.88-1.32 0-2.3-.61-2.3-.61l-.48 2.29s.99.46 2.58.46c2.2 0 3.73-1.09 3.73-2.78 0-2.35-3.1-2.48-3.1-3.56 0-.37.36-.77 1.18-.77 1.02 0 1.8.41 1.8.41l.49-2.29s-.88-.29-1.96-.29zm10.74 3.77L40 3.28h-2.19c-.68 0-1.19.39-1.42 1.03l-4.04 9.84h2.98l.59-1.65h3.65l.34 1.65h2.64l-2.28-7.1h-.03zm-3.32 3.28l1.18-3.26.68 3.26h-1.86zM8.34 3.28l-2.77 7.58-.3-.15c-1.61-1.07-3.15-2-3.15-2L.52 3.28H0l3.07 10.87h3l4.63-10.87H8.34z"
+                            fill="#ffffff" />
                     </svg>
                 </div>
                 <div class="payment-method-icon" title="Mastercard">
                     <svg viewBox="0 0 24 15" width="22" height="14" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="7" cy="7.5" r="7" fill="#EB001B"/>
-                        <circle cx="17" cy="7.5" r="7" fill="#F79E1B" fill-opacity="0.8"/>
-                        <circle cx="12" cy="7.5" r="7" fill="#FF5F00" fill-opacity="0.2"/>
+                        <circle cx="7" cy="7.5" r="7" fill="#EB001B" />
+                        <circle cx="17" cy="7.5" r="7" fill="#F79E1B" fill-opacity="0.8" />
+                        <circle cx="12" cy="7.5" r="7" fill="#FF5F00" fill-opacity="0.2" />
                     </svg>
                 </div>
                 <div class="payment-method-icon" title="RuPay">
                     <svg viewBox="0 0 70 20" width="46" height="13" xmlns="http://www.w3.org/2000/svg">
-                        <text x="0" y="15" font-family="'Outfit', sans-serif" font-weight="900" font-style="italic" font-size="16" fill="#ffffff">Ru<tspan fill="#60a5fa">Pay</tspan></text>
+                        <text x="0" y="15" font-family="'Outfit', sans-serif" font-weight="900" font-style="italic"
+                            font-size="16" fill="#ffffff">Ru<tspan fill="#60a5fa">Pay</tspan></text>
                     </svg>
                 </div>
                 <div class="payment-method-icon" title="NetBanking">
                     <div style="display: flex; align-items: center; gap: 4px; color: #ffffff;">
-                        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 2L1 7v2h22V7L12 2zm10 8H2v2h20v-2zm-2 3H4v6h2v-6h3v6h2v-6h2v6h2v-6h3v6h2v-6zm3 7H1v2h22v-2z"/>
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M12 2L1 7v2h22V7L12 2zm10 8H2v2h20v-2zm-2 3H4v6h2v-6h3v6h2v-6h2v6h2v-6h3v6h2v-6zm3 7H1v2h22v-2z" />
                         </svg>
                         <span style="font-weight: 700; font-size: 9px; letter-spacing: 0.5px;">BANK</span>
                     </div>
@@ -769,7 +782,7 @@
             Q
         </div>
 
-        <h2>Quizify Premium</h2>
+        <h2>Make Payment</h2>
 
         <p class="subtitle">
             Secure payment powered by Razorpay
@@ -831,13 +844,13 @@
             document.getElementById("paymentId").textContent = paymentId;
 
             const now = new Date();
-            const options = { 
-                year: 'numeric', 
-                month: 'short', 
-                day: 'numeric', 
-                hour: '2-digit', 
+            const options = {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
                 minute: '2-digit',
-                hour12: true 
+                hour12: true
             };
             document.getElementById("receiptDateTime").textContent = now.toLocaleDateString('en-US', options);
 
@@ -882,12 +895,12 @@
         function returnToPayment() {
             successContainer.style.display = "none";
             container.style.display = "block";
-            
+
             document.getElementById("amount").value = "";
             resultBox.className = "";
             resultBox.style.display = "none";
             resultBox.innerHTML = "";
-            
+
             resetButton();
         }
 
@@ -935,7 +948,7 @@
                     },
                     body: JSON.stringify({
                         amount: Math.round(amount * 100), // convert to paise safely
-                        appName: "Quizify",
+                        appName: "Payment Gate",
                         currency: "INR",
                         purpose: "go-premium"
                     })
@@ -967,9 +980,9 @@
                     amount: orderData.amount,
                     currency: orderData.currency,
                     order_id: orderData.order_id,
-                    name: "Quizify",
+                    name: "Payments",
                     description: "Premium Subscription",
-                    image: "https://cdn-icons-png.flaticon.com/512/5968/5968267.png",
+                    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-DPbljA_4qEBHxkyAE5FcMGN9GRqY0JcBmubSsoHgXspd53vt7_eQHrU&s=10",
                     handler: async function (response) {
                         // Maintain loading/disabled state during verification
                         payButton.disabled = true;
@@ -979,7 +992,7 @@
                     },
                     prefill: {
                         name: "Kishan",
-                        email: "kishan@gmail.com"
+                        email: "bhadrakishan717@gmail.com"
                     },
                     theme: {
                         color: "#2563eb"
